@@ -71,14 +71,21 @@ def main():
     print(f"Final position: ({robot.pose.x:.2f}, {robot.pose.y:.2f})")
     print(f"All waypoints reached: {waypoint_queue.is_complete()}")
     print()
-    
+
     # Visualize results
     print("Generating visualization...")
     visualizer = Visualizer(grid_size, obstacles)
     visualizer.draw_waypoints(waypoints, waypoint_queue.current_index)
     visualizer.update_robot(robot, trajectory)
     visualizer.save('simulation_result.png')
-    
+
+    # Create animation video
+    print("\nCreating animation video...")
+    visualizer_anim = Visualizer(grid_size, obstacles)
+    visualizer_anim.create_animation(trajectory, waypoints,
+                                     filename='simulation.gif',
+                                     fps=10, skip_frames=5)
+
     # Show interactive plot
     visualizer.show_static(robot, waypoints, trajectory, waypoint_queue.current_index)
 
