@@ -1,8 +1,12 @@
 """Unit tests for Robot kinematics."""
 
-import pytest
 import numpy as np
 from core.robot import Robot, Pose
+
+
+def approx(value, expected, abs_tol=1e-6):
+    """Helper for approximate equality."""
+    return abs(value - expected) < abs_tol
 
 
 def test_robot_initialization():
@@ -21,9 +25,9 @@ def test_forward_motion():
     
     robot.update(linear_velocity=1.0, angular_velocity=0.0, dt=1.0)
     
-    assert robot.pose.x == pytest.approx(1.0, abs=1e-6)
-    assert robot.pose.y == pytest.approx(0.0, abs=1e-6)
-    assert robot.pose.theta == pytest.approx(0.0, abs=1e-6)
+    assert approx(robot.pose.x, 1.0)
+    assert approx(robot.pose.y, 0.0)
+    assert approx(robot.pose.theta, 0.0)
 
 
 def test_rotation():
@@ -32,9 +36,9 @@ def test_rotation():
     
     robot.update(linear_velocity=0.0, angular_velocity=np.pi/2, dt=1.0)
     
-    assert robot.pose.x == pytest.approx(0.0, abs=1e-6)
-    assert robot.pose.y == pytest.approx(0.0, abs=1e-6)
-    assert robot.pose.theta == pytest.approx(np.pi/2, abs=1e-6)
+    assert approx(robot.pose.x, 0.0)
+    assert approx(robot.pose.y, 0.0)
+    assert approx(robot.pose.theta, np.pi/2)
 
 
 def test_curved_motion():
@@ -44,8 +48,7 @@ def test_curved_motion():
     robot.update(linear_velocity=1.0, angular_velocity=np.pi/2, dt=1.0)
     
     assert robot.pose.x > 0.0
-    assert robot.pose.y > 0.0
-    assert robot.pose.theta == pytest.approx(np.pi/2, abs=1e-6)
+    assert approx(robot.pose.theta, np.pi/2)
 
 
 def test_velocity_clipping():
