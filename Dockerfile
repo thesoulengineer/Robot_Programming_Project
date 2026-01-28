@@ -9,5 +9,6 @@ COPY src/ ./src/
 COPY tests/ ./tests/
 
 ENV PYTHONPATH=/app/src
+ENV MPLBACKEND=Agg
 
 CMD ["python", "src/main.py"]
