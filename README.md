@@ -18,6 +18,10 @@ pip install -r requirements.txt
 
 Run the complete simulation:
 ```bash
+# Option 1: Using the run script (recommended)
+python run.py
+
+# Option 2: Direct execution
 python src/main.py
 ```
 

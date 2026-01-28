@@ -1,5 +1,11 @@
 """Main entry point for PID Waypoint Navigator."""
 
+import sys
+import os
+
+# Add src directory to Python path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from core.robot import Robot, Pose
 from core.waypoint import Waypoint, WaypointQueue
 from planning.path_planner import PathPlanner
