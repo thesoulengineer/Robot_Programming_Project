@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from tests.test_controller import *
 from tests.test_robot import *
+from tests.test_path_planner import *
 
 def run_tests():
     test_functions = [
@@ -24,6 +25,13 @@ def run_tests():
         test_curved_motion,
         test_velocity_clipping,
         test_heading_normalization,
+        # Path planner tests
+        test_straight_line_no_obstacles,
+        test_path_around_obstacle,
+        test_same_start_and_goal,
+        test_diagonal_path,
+        test_goal_in_obstacle,
+        test_complex_obstacle_field,
     ]
     
     passed = 0
