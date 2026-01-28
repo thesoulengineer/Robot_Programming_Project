@@ -2,7 +2,7 @@
 
 A Python-based 2D mobile robot navigation simulator demonstrating PID control theory applied to waypoint following with A* pathfinding algorithm.
 
-![Simulation Result](simulation_result.png)
+![Simulation Result](simulation.gif)
 
 ## 🎯 Goal
 
